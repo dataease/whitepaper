@@ -32,7 +32,11 @@ jobs:
 
       - name: Install dependencies
         working-directory: docs
-        run: npm ci
+        run: |
+          rm -rf node_modules package-lock.json
+          npm install --include=optional --no-audit || npm install --no-audit
+          # Ensure Linux native binding is installed (fallback for npm bug)
+          npm install @napi-rs/simple-git-linux-x64-gnu@0.1.22 --no-save --no-audit 2>/dev/null || true
 
       - name: Build Next.js site
         working-directory: docs
